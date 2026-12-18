@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kettle &amp; Whisk – Matcha and coffee house</title>
+<meta name="claude:search" content="Landing page for Kettle &amp; Whisk, a small neighborhood café serving ceremonial matcha and espresso. Shows a menu, the café’s story, opening hours and address. Warm brown and matcha green look with a hand-drawn matcha bowl. Similar to an independent coffee shop or tea house website.">
+<meta name="description" content="Kettle &amp; Whisk is a neighborhood café for matcha, espresso and fresh bakes.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg: #f2f0e0; --surface: #e6e9d0; --ink: #2b1b14; --muted: #6b5546;
+    --mocha: #5a3a28; --matcha: #5f7d3a; --matcha-soft: #9db26a; --on-dark: #f2f0e0;
+    --dark-bg: #2b1b14;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1d1410; --surface: #2a1d16; --ink: #f0ecd9; --muted: #b9a999;
+      --mocha: #c49a78; --matcha: #a6c06f; --matcha-soft: #7d9a4a; --dark-bg: #120c09;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1d1410; --surface: #2a1d16; --ink: #f0ecd9; --muted: #b9a999;
+    --mocha: #c49a78; --matcha: #a6c06f; --matcha-soft: #7d9a4a; --dark-bg: #120c09;
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { background: var(--bg); color: var(--ink); font-family: 'Figtree', system-ui, sans-serif; }
+  .display { font-family: 'Young Serif', Georgia, serif; letter-spacing: -0.01em; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--matcha); outline-offset: 3px; }
+
+  /* Matcha bowl seen from above */
+  .bowl {
+    width: min(78vw, 420px); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #8a5b3c, #4a2e20 70%);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.45), inset 0 0 0 10px rgba(255,255,255,.06);
+    display: grid; place-items: center;
+  }
+  .bowl-rim { width: 88%; aspect-ratio: 1; border-radius: 50%; background: #3a2418;
+    box-shadow: inset 0 6px 14px rgba(0,0,0,.5); display: grid; place-items: center; }
+  .tea { width: 90%; aspect-ratio: 1; border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,.0) 0 55%, rgba(30,50,10,.35) 100%),
+      conic-gradient(from 20deg, #7f9b43, #a9c26a, #7f9b43, #b7cd80, #6f8d38, #a9c26a, #7f9b43);
+    position: relative; overflow: hidden; }
+  .tea::before { content: ""; position: absolute; inset: 14%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(236,243,205,.85) 0 18%, rgba(190,210,130,.0) 62%); }
+  .tea::after { content: ""; position: absolute; inset: 26% 30% 38% 22%; border-radius: 60% 40% 55% 45%;
+    border: 6px solid rgba(240,246,214,.7); border-right-color: transparent; border-bottom-color: transparent; transform: rotate(-20deg); }
+  .leader { flex: 1; border-bottom: 2px dotted var(--muted); opacity: .45; transform: translateY(-5px); }
+</style>
+<script>
+  tailwind.config = { theme: { extend: { colors: {
+    bg: 'var(--bg)', surface: 'var(--surface)', ink: 'var(--ink)', muted: 'var(--muted)',
+    mocha: 'var(--mocha)', matcha: 'var(--matcha)', soft: 'var(--matcha-soft)', ondark: 'var(--on-dark)', darkbg: 'var(--dark-bg)'
+  } } } }
+</script>
+</head>
+<body class="antialiased">
+
+<header class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+  <a href="#top" class="display text-2xl text-ink">Kettle &amp; Whisk</a>
+  <nav class="hidden items-center gap-8 text-sm font-medium text-muted md:flex" aria-label="Main">
+    <a href="#menu" class="hover:text-ink">Menu</a>
+    <a href="#story" class="hover:text-ink">Our story</a>
+    <a href="#visit" class="hover:text-ink">Visit</a>
+  </nav>
+  <a href="#visit" class="rounded-full bg-matcha px-5 py-2.5 text-sm font-semibold text-bg hover:opacity-90">Find us</a>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-8 sm:px-8 md:grid-cols-2 md:pt-16">
+    <div>
+      <h1 class="display text-5xl leading-[1.05] text-ink sm:text-6xl lg:text-7xl">Matcha whisked to order. Coffee pulled slow.</h1>
+      <p class="mt-6 max-w-md text-lg leading-relaxed text-muted">A small corner café with ceremonial-grade matcha from Uji, espresso roasted in town, and pastries out of the oven by 7 a.m.</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="#menu" class="rounded-full bg-mocha px-6 py-3 font-semibold text-bg hover:opacity-90">See the menu</a>
+        <a href="#visit" class="rounded-full border-2 border-matcha px-6 py-3 font-semibold text-matcha hover:bg-matcha hover:text-bg">Opening hours</a>
+      </div>
+    </div>
+    <div class="flex justify-center md:justify-end" role="img" aria-label="A bowl of freshly whisked matcha seen from above">
+      <div class="bowl"><div class="bowl-rim"><div class="tea"></div></div></div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" class="bg-surface py-20">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <h2 class="display text-4xl text-ink sm:text-5xl">What we’re pouring</h2>
+      <p class="mt-3 max-w-lg text-muted">Every drink can be made with oat, whole or almond milk. Oat is on the house.</p>
+
+      <div class="mt-12 grid gap-14 md:grid-cols-2">
+        <div>
+          <h3 class="display mb-6 text-2xl text-matcha">Matcha</h3>
+          <ul class="space-y-5">
+            <li><div class="flex items-baseline gap-3"><span class="font-semibold">Usucha</span><span class="leader"></span><span class="font-semibold">$5.50</span></div><p class="text-sm text-muted">Thin, traditional bowl. Whisked hot with water.</p></li>
+            <li><div class="flex items-baseline gap-3"><span class="font-semibold">Matcha latte</span><span class="leader"></span><span class="font-semibold">$6.25</span></div><p class="text-sm text-muted">Steamed milk, a little honey if you want it.</p></li>
+            <li><div class="flex items-baseline gap-3"><span class="font-semibold">Iced matcha cloud</span><span class="leader"></span><span class="font-semibold">$6.75</span></div><p class="text-sm text-muted">Cold milk and ice with a whipped matcha top.</p></li>
+            <li><div class="flex items-baseline gap-3"><span class="font-semibold">Hojicha latte</span><span class="leader"></span><span class="font-semibold">$6.00</span></div><p class="text-sm text-muted">Roasted green tea. Toasty, low in caffeine.</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="display mb-6 text-2xl text-mocha">Coffee and bakes</h3>
+          <ul class="space-y-5">
+            <li><div class="flex items-baseline gap-3"><span class="font-semibold">Espresso</span><span class="leader"></span><span class="font-semibold">$3.25</span></div><p class="text-sm text-muted">Our house blend: chocolate, hazelnut, brown sugar.</p></li>
+            <li><div class="flex items-baseline gap-3"><span class="font-semibold">Flat white</span><span class="leader"></span><span class="font-semibold">$4.75</span></div><p class="text-sm text-muted">Double shot, silky microfoam.</p></li>
+            <li><div class="flex items-baseline gap-3"><span class="font-semibold">Brown sugar cortado</span><span class="leader"></span><span class="font-semibold">$4.50</span></div><p class="text-sm text-muted">Equal parts espresso and warm milk, sweetened with muscovado.</p></li>
+            <li><div class="flex items-baseline gap-3"><span class="font-semibold">Matcha-swirl croissant</span><span class="leader"></span><span class="font-semibold">$4.95</span></div><p class="text-sm text-muted">Baked each morning. Gone by noon on weekends.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section id="story" class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 md:grid-cols-5">
+    <h2 class="display text-4xl text-ink sm:text-5xl md:col-span-2">Two leaves, one counter</h2>
+    <div class="space-y-5 text-lg leading-relaxed text-muted md:col-span-3">
+      <p>We opened Kettle &amp; Whisk in 2022 after years of making matcha at home and coffee everywhere else. Neither felt like it belonged in a to-go cup, so we built a place where both get time.</p>
+      <p>Our matcha comes from a family farm near Uji and is ground in small batches. Our beans come from a roaster eight blocks away. We buy from people we can call by name.</p>
+      <p>Bring a book, a laptop or a friend. The corner table by the window is the best seat, and it’s yours if you get there first.</p>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit" class="bg-darkbg py-20 text-ondark">
+    <div class="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 md:grid-cols-2">
+      <div>
+        <h2 class="display text-4xl sm:text-5xl">Come by</h2>
+        <address class="mt-6 text-lg not-italic leading-relaxed opacity-90">
+          214 Birch Street<br>Springfield, MO 65806<br>
+          <a href="tel:+14175550142" class="underline decoration-soft underline-offset-4 hover:opacity-80">(417) 555-0142</a>
+        </address>
+        <a href="mailto:hello@kettleandwhisk.example" class="mt-4 inline-block underline decoration-soft underline-offset-4 hover:opacity-80">hello@kettleandwhisk.example</a>
+      </div>
+      <div>
+        <h3 class="display text-2xl text-soft">Hours</h3>
+        <dl class="mt-5 divide-y divide-white/15 text-lg">
+          <div class="flex justify-between py-3"><dt>Monday to Friday</dt><dd>7 a.m. – 6 p.m.</dd></div>
+          <div class="flex justify-between py-3"><dt>Saturday</dt><dd>8 a.m. – 7 p.m.</dd></div>
+          <div class="flex justify-between py-3"><dt>Sunday</dt><dd>8 a.m. – 3 p.m.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:px-8">
+  <span class="display text-lg text-ink">Kettle &amp; Whisk</span>
+  <span>© 2026 Kettle &amp; Whisk. Made with a lot of matcha.</span>
+</footer>
+
+</body>
+</html>
